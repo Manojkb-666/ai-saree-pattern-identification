@@ -1,0 +1,69 @@
+{
+  "execution_device": "mps",
+  "subset_train_designs": 54,
+  "subset_train_images": 108,
+  "epochs_run": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "epoch_time_s": 34.83,
+      "train_loss": 2.3684196655566874,
+      "train_supcon": 1.7916938461538463,
+      "train_triplet": 0.007682307692307692,
+      "train_consistency": 0.4745330769230769,
+      "train_classification": 1.5829261538461536,
+      "train_color_hn": 0.031004615384615384,
+      "learning_rate": 1e-06,
+      "grad_norm_before_clip": 250.7261704664964,
+      "grad_norm_after_clip": 0.9999999816601093,
+      "non_finite_steps": 0,
+      "val_loss": 3.2731,
+      "val_supcon": 3.2059,
+      "val_triplet": 0.0,
+      "val_consistency": 0.3361,
+      "val_hardest_pos_dist": 0.0709,
+      "val_hardest_neg_dist": 1.0935,
+      "val_active_violations": 0,
+      "val_valid_anchors": 224,
+      "val_total_anchors": 224,
+      "val_excluded_components": [
+        "auxiliary_classification",
+        "color_hard_negative_mining"
+      ],
+      "is_best": true
+    },
+    {
+      "epoch": 2,
+      "epoch_time_s": 33.54,
+      "train_loss": 2.2309306218073917,
+      "train_supcon": 1.741056923076923,
+      "train_triplet": 0.020605384615384616,
+      "train_consistency": 0.44279076923076927,
+      "train_classification": 1.29302,
+      "train_color_hn": 0.03106461538461539,
+      "learning_rate": 3.4e-05,
+      "grad_norm_before_clip": 423.7078646146334,
+      "grad_norm_after_clip": 1.0000000045849726,
+      "non_finite_steps": 0,
+      "val_loss": 2.9045,
+      "val_supcon": 2.8457,
+      "val_triplet": 0.0,
+      "val_consistency": 0.2943,
+      "val_hardest_pos_dist": 0.0597,
+      "val_hardest_neg_dist": 1.0572,
+      "val_active_violations": 0,
+      "val_valid_anchors": 224,
+      "val_total_anchors": 224,
+      "val_excluded_components": [
+        "auxiliary_classification",
+        "color_hard_negative_mining"
+      ],
+      "is_best": true
+    }
+  ],
+  "checkpoint_restoration": {
+    "verified": true,
+    "max_embedding_difference": 0.0,
+    "checkpoint_path": "checkpoints/smoke_test/latest_checkpoint.pt"
+  }
+}

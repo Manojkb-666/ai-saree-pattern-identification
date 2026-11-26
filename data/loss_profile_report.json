@@ -1,0 +1,34 @@
+{
+  "batch_configuration": {
+    "identities_p": 8,
+    "images_per_id_k": 4,
+    "total_batch_size": 32,
+    "device": "mps"
+  },
+  "loss_breakdown": {
+    "loss_total": 6.09887,
+    "loss_supcon": 5.11268,
+    "loss_triplet": 0.49894,
+    "loss_consistency": 0.8367,
+    "loss_classification": 1.8322,
+    "loss_color_hn": 0.19719,
+    "mined_color_negatives_count": 20
+  },
+  "gradient_flow_summary": {
+    "backbone": {
+      "mean_norm": 0.226519,
+      "max_norm": 9.334043,
+      "layer_count": 180
+    },
+    "projector": {
+      "mean_norm": 2.593595,
+      "max_norm": 8.338324,
+      "layer_count": 5
+    },
+    "classifier": {
+      "mean_norm": 0.714812,
+      "max_norm": 1.391088,
+      "layer_count": 2
+    }
+  }
+}

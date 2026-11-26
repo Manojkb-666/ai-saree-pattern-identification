@@ -1,0 +1,53 @@
+# Base Experiment Configuration
+seed: 42
+device: "mps"  # "mps" for Apple Silicon, "cuda" for GPU, "cpu" for CPU fallback
+
+data:
+  raw_dir: "data/deeplure_raw/sarees_dataset"
+  processed_dir: "data/processed"
+  image_size: 224
+  crop_scale: [0.8, 1.0]
+  num_workers: 4
+  batch_p: 8     # Number of identities per batch
+  batch_k: 4     # Number of images per identity
+  split_ratio:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+model:
+  backbone: "convnext_tiny"
+  pretrained: true
+  embedding_dim: 128
+  projection_hidden_dim: 512
+  dropout: 0.1
+  normalize_embeddings: true
+  dual_view: true
+
+loss:
+  supcon_weight: 1.0
+  supcon_temperature: 0.07
+  triplet_weight: 0.5
+  triplet_margin: 0.3
+  consistency_weight: 0.2
+  aux_classification_weight: 0.3
+  color_hn_weight: 0.1
+  color_hn_margin: 0.1
+
+training:
+  epochs: 25
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  lr_warmup_epochs: 3
+  lr_min: 0.000001
+  gradient_clip_norm: 1.0
+  checkpoint_dir: "checkpoints"
+  save_every_epochs: 5
+
+retrieval:
+  index_type: "IndexFlatIP"  # Inner Product on L2-normalized embeddings == Cosine Similarity
+  top_k: 10
+
+verification:
+  similarity_metric: "cosine"
+  default_threshold: 0.72

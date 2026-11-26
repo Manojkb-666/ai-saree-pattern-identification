@@ -1,0 +1,109 @@
+# =============================================================
+# DeepLure AIE-CASE — .gitignore
+# =============================================================
+
+# ── Model Checkpoints (large binary files, use Git LFS or share separately) ──
+checkpoints/*.pt
+checkpoints/*.pth
+checkpoints/faiss_gallery/faiss.index
+checkpoints/smoke_test/
+
+# Keep directory structure
+!checkpoints/.gitkeep
+!checkpoints/faiss_gallery/.gitkeep
+
+# ── Raw Dataset Images (too large for Git, download separately) ──
+data/deeplure_raw/
+data/kaggle_raw/
+data/processed/
+
+# ── Dataset Manifests & Derived Metadata ──
+# Excluded pending dataset license verification (Kaggle/Roboflow/DeepLure).
+# Local files are preserved. Add back after confirming redistribution rights.
+data/manifests/*.json
+data/deeplure_inspection_report.json
+data/kaggle_inspection_report.json
+checkpoints/faiss_gallery/metadata.json
+
+# Keep directory structure placeholders
+!data/manifests/.gitkeep
+!checkpoints/faiss_gallery/.gitkeep
+
+# ── Python Cache ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# ── Virtual Environments ──
+venv/
+.venv/
+env/
+ENV/
+.env
+*.env
+.env.local
+.env.*.local
+
+# ── Secrets & Credentials ──
+*.key
+*.pem
+*.cert
+secrets.yaml
+secrets.json
+.secrets/
+credentials.json
+token.json
+
+# ── Jupyter Notebooks Checkpoints ──
+.ipynb_checkpoints/
+*.ipynb
+
+# ── Testing & Coverage ──
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ── Build Artifacts ──
+dist/
+build/
+*.egg-info/
+*.egg
+.eggs/
+
+# ── IDE & Editor ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Logs ──
+*.log
+logs/
+wandb/
+mlruns/
+runs/
+
+# ── Temporary Files ──
+tmp/
+temp/
+*.tmp
+*.bak
+
+# ── FAISS Index (rebuild with scripts/build_gallery.py) ──
+*.index
+
+# ── HuggingFace Cache ──
+.cache/
+~/.cache/huggingface/
+
+# ── Streamlit Config ──
+.streamlit/secrets.toml
